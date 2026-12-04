@@ -27,3 +27,10 @@ The trade-off is strictness. Malformed percent escapes raise `ValueError` so cor
 ## Edge cases
 
 Continuation indices are sorted numerically, so `name*10` comes after `name*2`. If you rely on the raw insertion order of a plain `dict`, do not: the library sorts by index. A parameter with a missing `name*0` segment is still joined from whatever segments are present, in order.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
