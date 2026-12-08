@@ -1,6 +1,6 @@
 [project]
 name = "rfc-2231-continuation"
-version = "0.1.0"
+version = "0.1.1"
 description = "Parses RFC 2231 MIME parameter values with continuations and charsets."
 requires-python = ">=3.10"
 dependencies = []
